@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { cloneElement, useId, useRef, useState } from "react";
 import { FaEnvelope, FaMapMarkerAlt, FaPhone, FaPaperPlane, FaWhatsapp, FaExternalLinkAlt } from "react-icons/fa";
 import emailjs from "@emailjs/browser";
 import { profile, services } from "../data/site";
@@ -16,12 +16,15 @@ const COMPANY = {
 };
 
 function Field({ label, children }) {
+  const generatedId = useId();
+  const controlId = children.props.id || generatedId;
+
   return (
     <div>
-      <label className="block text-xs font-bold uppercase tracking-wide text-gray-500">
+      <label htmlFor={controlId} className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-300">
         {label}
       </label>
-      {children}
+      {cloneElement(children, { id: controlId })}
     </div>
   );
 }
@@ -29,7 +32,7 @@ function Field({ label, children }) {
 function Info({ icon: Icon, label, value, href }) {
   const content = (
     <>
-      {Icon && <Icon className="text-cyan-300" />}
+      {Icon && <Icon aria-hidden="true" focusable="false" className="text-cyan-300" />}
       <span className="font-medium text-gray-300">{label}</span>
       <span className="text-gray-400">{value}</span>
     </>
