@@ -30,7 +30,7 @@ export default function Footer() {
           <div className="mt-6 flex flex-wrap gap-3">
             {socials.map(([label, href, Icon]) => (
               <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined} aria-label={label} className="grid h-10 w-10 place-items-center rounded-xl border border-white/15 text-gray-300 transition hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-200">
-                <Icon />
+                <Icon aria-hidden="true" focusable="false" />
               </a>
             ))}
           </div>
@@ -44,16 +44,16 @@ export default function Footer() {
           <h3 className="font-black text-white">Contact</h3>
           <div className="mt-5 grid gap-3 text-sm font-semibold text-gray-400">
             <a href={`mailto:${profile.email}`} className="flex items-center gap-3 transition hover:text-cyan-200">
-              <FaEnvelope className="shrink-0 text-cyan-300" /> {profile.email}
+              <FaEnvelope aria-hidden="true" className="shrink-0 text-cyan-300" /> {profile.email}
             </a>
             <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 transition hover:text-cyan-200">
-              <FaPhoneAlt className="shrink-0 text-cyan-300" /> {profile.phone}
+              <FaPhoneAlt aria-hidden="true" className="shrink-0 text-cyan-300" /> {profile.phone}
             </a>
             <p className="flex items-center gap-3">
-              <FaClock className="shrink-0 text-cyan-300" /> {profile.hours}
+              <FaClock aria-hidden="true" className="shrink-0 text-cyan-300" /> {profile.hours}
             </p>
             <p className="flex items-center gap-3">
-              <FaMapMarkerAlt className="shrink-0 text-cyan-300" /> {profile.location}
+              <FaMapMarkerAlt aria-hidden="true" className="shrink-0 text-cyan-300" /> {profile.location}
             </p>
           </div>
         </div>

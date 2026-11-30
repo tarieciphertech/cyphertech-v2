@@ -73,7 +73,7 @@ export default function Projects() {
                   setActiveCategory(category);
                   setExpanded(null);
                 }}
-                className={`relative pb-1 transition ${
+                className={`relative inline-flex min-h-11 items-center rounded-lg px-3 py-2 transition ${
                   active ? "text-cyan-200" : "text-gray-400 hover:text-cyan-200"
                 }`}
               >
@@ -191,7 +191,7 @@ function ProjectCase({ project, alternate, expanded, setExpanded }) {
                 rel="noreferrer"
                 className="btn btn-outline !px-4 !py-2.5 !text-sm"
               >
-                <FaExternalLinkAlt className="text-xs" /> Visit live site
+                <FaExternalLinkAlt aria-hidden="true" className="text-xs" /> Visit live site
               </a>
             )}
             {githubUrl && (
@@ -201,7 +201,7 @@ function ProjectCase({ project, alternate, expanded, setExpanded }) {
                 rel="noreferrer"
                 className="btn btn-secondary !px-4 !py-2.5 !text-sm"
               >
-                <FaGithub className="text-xs" /> Source
+                <FaGithub aria-hidden="true" className="text-xs" /> Source
               </a>
             )}
           </div>
@@ -217,7 +217,7 @@ function ProjectCase({ project, alternate, expanded, setExpanded }) {
           >
             {isOpen ? "Show Less" : "Details"}
             <FaChevronDown
-              className={`text-xs transition-transform ${isOpen ? "rotate-180" : ""}`}
+              aria-hidden="true" className={`text-xs transition-transform ${isOpen ? "rotate-180" : ""}`}
             />
           </button>
 
@@ -274,7 +274,7 @@ function ProjectCase({ project, alternate, expanded, setExpanded }) {
               rel="noreferrer"
               className="btn btn-outline !px-4 !py-2.5 !text-sm"
             >
-              Discuss this project <FaWhatsapp className="text-sm" />
+              Discuss this project <FaWhatsapp aria-hidden="true" className="text-sm" />
             </a>
           )}
         </div>

@@ -43,11 +43,11 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           {user ? (
             <Link to="/client" className="btn btn-secondary !px-5 !py-3 text-sm">
-              <FaUserCog className="text-sm" /> Client Portal
+              <FaUserCog aria-hidden="true" className="text-sm" /> Client Portal
             </Link>
           ) : (
             <Link to="/login" className="btn btn-secondary !px-5 !py-3 text-sm">
-              <FaUserLock className="text-sm" /> Login
+              <FaUserLock aria-hidden="true" className="text-sm" /> Login
             </Link>
           )}
           <a href="#contact" className="btn btn-primary !px-5 !py-3 text-sm">
@@ -63,7 +63,7 @@ export default function Navbar() {
           onClick={() => setOpen((value) => !value)}
           className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 bg-white/5 text-white lg:hidden"
         >
-          {open ? <FaTimes /> : <FaBars />}
+          {open ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
         </button>
       </div>
 

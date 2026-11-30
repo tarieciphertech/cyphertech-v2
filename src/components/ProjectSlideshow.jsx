@@ -80,9 +80,9 @@ export default function ProjectSlideshow({ slides, autoplay = true }) {
             e.stopPropagation();
             setLightboxOpen(true);
           }}
-          className="absolute top-2 right-2 grid h-7 w-7 place-items-center rounded-md border border-white/15 bg-black/40 text-gray-300 opacity-0 transition group-hover:opacity-100 hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-200"
+          className="absolute top-2 right-2 grid h-11 w-11 place-items-center rounded-md border border-white/15 bg-black/40 text-gray-300 opacity-0 transition group-hover:opacity-100 hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-200"
         >
-          <FaExpand className="text-xs" />
+          <FaExpand aria-hidden="true" className="text-xs" />
         </button>
 
         {multiple && (
@@ -94,9 +94,9 @@ export default function ProjectSlideshow({ slides, autoplay = true }) {
                 e.stopPropagation();
                 goPrev();
               }}
-              className="absolute top-1/2 left-2 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-gray-300 opacity-0 transition hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-200 group-hover:opacity-100"
+              className="absolute top-1/2 left-2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-black/40 text-gray-300 opacity-0 transition hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-200 group-hover:opacity-100"
             >
-              <FaChevronLeft className="text-sm" />
+              <FaChevronLeft aria-hidden="true" className="text-sm" />
             </button>
             <button
               type="button"
@@ -105,9 +105,9 @@ export default function ProjectSlideshow({ slides, autoplay = true }) {
                 e.stopPropagation();
                 goNext();
               }}
-              className="absolute top-1/2 right-2 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-gray-300 opacity-0 transition hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-200 group-hover:opacity-100"
+              className="absolute top-1/2 right-2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-black/40 text-gray-300 opacity-0 transition hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-200 group-hover:opacity-100"
             >
-              <FaChevronRight className="text-sm" />
+              <FaChevronRight aria-hidden="true" className="text-sm" />
             </button>
           </>
         )}
@@ -121,8 +121,10 @@ export default function ProjectSlideshow({ slides, autoplay = true }) {
               type="button"
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => setIndex(i)}
-              className={`h-2 rounded-full transition ${i === index ? "w-6 bg-cyan-300" : "w-2 bg-white/25"}`}
-            />
+              className="grid h-11 w-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            >
+              <span aria-hidden="true" className={`block h-2 rounded-full transition ${i === index ? "w-6 bg-cyan-300" : "w-2 bg-white/50"}`} />
+            </button>
           ))}
         </div>
       )}

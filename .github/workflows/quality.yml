@@ -21,10 +21,10 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      # Scope lint to the files changed by this optimization. The repository
-      # currently has pre-existing lint failures in unrelated files.
+      # Lint the app entry point and components touched by this accessibility pass.
+      # The repository has pre-existing lint failures in unrelated files.
       - name: Lint changed application files
-        run: npx eslint src/App.jsx src/components/Contact.jsx src/components/HeroSlideshow.jsx
+        run: npx eslint src/App.jsx src/components/Contact.jsx src/components/HeroSlideshow.jsx src/components/ProjectSlideshow.jsx src/components/Projects.jsx src/components/Footer.jsx src/components/Navbar.jsx
       - name: Build production site
         run: npm run build
         env:
