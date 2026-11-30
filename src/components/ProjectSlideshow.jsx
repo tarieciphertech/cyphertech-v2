@@ -105,7 +105,7 @@ export default function ProjectSlideshow({ slides, autoplay = true }) {
                 e.stopPropagation();
                 goNext();
               }}
-              className="absolute top-1/2 right-2 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/40 text-gray-300 opacity-0 transition hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-200 group-hover:opacity-100"
+              className="absolute top-1/2 right-2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-black/40 text-gray-300 opacity-0 transition hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-cyan-200 group-hover:opacity-100"
             >
               <FaChevronRight aria-hidden="true" className="text-sm" />
             </button>
