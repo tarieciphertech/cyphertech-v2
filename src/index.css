@@ -11,7 +11,7 @@ body { margin: 0; background: radial-gradient(circle at top left, rgba(34, 211, 
 .section-shell { position: relative; padding-block: 6rem; }
 
 @layer components {
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; border-radius:.75rem; font-size:.95rem; font-weight:800; line-height:1.2; padding:.9rem 1.5rem; transition:transform 150ms ease,background-color 150ms ease,border-color 150ms ease,color 150ms ease,box-shadow 150ms ease; cursor:pointer; text-align:center; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; gap:.6rem; border-radius:.75rem; font-size:.95rem; font-weight:800; line-height:1.2; padding:.9rem 1.5rem; transition:transform 150ms ease,background-color 150ms ease,border-color 150ms ease,color 150ms ease,box-shadow 150ms ease; cursor:pointer; text-align:center; }
   .btn:focus-visible,.card:focus-visible { outline:2px solid #67e8f9; outline-offset:3px; }
   .btn-primary { background:#22d3ee; color:#041015; box-shadow:0 0 45px rgba(34,211,238,.35); }
   .btn-primary:hover:not(:disabled) { background:#67e8f9; transform:translateY(-2px); box-shadow:0 0 55px rgba(34,211,238,.45); }

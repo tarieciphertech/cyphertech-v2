@@ -1,0 +1,31 @@
+name: Quality checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      # Scope lint to the files changed by this optimization. The repository
+      # currently has pre-existing lint failures in unrelated files.
+      - name: Lint changed application files
+        run: npx eslint src/App.jsx src/components/Contact.jsx src/components/HeroSlideshow.jsx
+      - name: Build production site
+        run: npm run build
+        env:
+          GITHUB_PAGES: true

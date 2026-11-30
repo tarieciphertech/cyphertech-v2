@@ -41,7 +41,7 @@ export default function HeroSlideshow({ slides, interval = 5500, paused: externa
       role="region"
       aria-roledescription="carousel"
       aria-label="Cypher Technologies brand imagery"
-      aria-live={reduced ? "off" : "polite"}
+      aria-live="off"
       className="absolute inset-0 overflow-hidden"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
@@ -68,7 +68,7 @@ export default function HeroSlideshow({ slides, interval = 5500, paused: externa
               }`}
               style={{ objectPosition: slide.position || "center" }}
               loading={i === 0 ? "eager" : "lazy"}
-              decoding="async"
+              decoding={i === 0 ? "sync" : "async"}
               fetchPriority={i === 0 ? "high" : "auto"}
             />
           </div>
@@ -108,7 +108,7 @@ export default function HeroSlideshow({ slides, interval = 5500, paused: externa
             type="button"
             aria-label="Previous image"
             onClick={() => goTo(index - 1)}
-            className="absolute top-1/2 left-3 z-10 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-black/25 text-white/50 opacity-0 transition sm:grid hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            className="absolute top-1/2 left-3 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-black/25 text-white/70 opacity-0 transition sm:grid hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
           >
             <FaChevronLeft className="text-sm" />
           </button>
@@ -116,12 +116,12 @@ export default function HeroSlideshow({ slides, interval = 5500, paused: externa
             type="button"
             aria-label="Next image"
             onClick={() => goTo(index + 1)}
-            className="absolute top-1/2 right-3 z-10 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-black/25 text-white/50 opacity-0 transition sm:grid hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            className="absolute top-1/2 right-3 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-black/25 text-white/70 opacity-0 transition sm:grid hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
           >
             <FaChevronRight className="text-sm" />
           </button>
 
-          <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5">
+          <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1">
             {slides.map((slide, i) => (
               <button
                 key={slide.src}
@@ -129,10 +129,10 @@ export default function HeroSlideshow({ slides, interval = 5500, paused: externa
                 aria-label={`Go to image ${i + 1}`}
                 aria-current={i === index}
                 onClick={() => goTo(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === index ? "w-5 bg-cyan-300/90" : "w-1.5 bg-white/35 hover:bg-white/60"
-                }`}
-              />
+                className="grid h-11 w-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              >
+                <span aria-hidden="true" className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-5 bg-cyan-300/90" : "w-1.5 bg-white/50 hover:bg-white/80"}`} />
+              </button>
             ))}
           </div>
         </>
