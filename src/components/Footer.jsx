@@ -36,10 +36,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <FooterColumn title="Quick Links" items={navLinks.map(([id, label]) => [label, `#${id}`])} />
+        <FooterColumn title="Quick Links" items={[...navLinks.map(([id, label]) => [label, `#${id}`]), ["Service Policy & Pricing", "/service-policy/"]]} />
         <FooterColumn title="Services" items={services.slice(0, 8).map(([name]) => [name, "#services"])} />
         <FooterColumn title="Regions" items={[["Botswana services", "/botswana/"], ["Zimbabwe remote services", "/zimbabwe/remote-it-services/"], ["Software development", "/services/software-development/"]]} />
-        <FooterColumn title="Client Information" items={[["Service Policy & Pricing", "/service-policy/"], ["Repair Services", "/services/repair/"], ["Mobile Phone Repair", "/services/mobile-phone-repair/"]]} />
 
         <div>
           <h3 className="font-black text-white">Contact</h3>
