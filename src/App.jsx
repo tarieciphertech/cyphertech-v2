@@ -10,6 +10,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 const RepairServices = lazy(() => import("./pages/RepairServices"));
 const ComputerRepair = lazy(() => import("./pages/ComputerRepair"));
 const MobilePhoneRepair = lazy(() => import("./pages/MobilePhoneRepair"));
+const ServicePolicy = lazy(() => import("./pages/ServicePolicy"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const ClientLayout = lazy(() => import("./pages/client/ClientLayout"));
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/services/repair" element={<RepairServices />} />
           <Route path="/services/computer-repair" element={<ComputerRepair />} />
           <Route path="/services/mobile-phone-repair" element={<MobilePhoneRepair />} />
+          <Route path="/service-policy" element={<ServicePolicy />} />
           <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
           <Route path="/register" element={<GuestRoute><Register /></GuestRoute>} />
           <Route path="/client" element={<ProtectedRoute><ClientLayout /></ProtectedRoute>}>
