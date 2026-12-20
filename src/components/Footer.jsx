@@ -39,6 +39,7 @@ export default function Footer() {
         <FooterColumn title="Quick Links" items={navLinks.map(([id, label]) => [label, `#${id}`])} />
         <FooterColumn title="Services" items={services.slice(0, 8).map(([name]) => [name, "#services"])} />
         <FooterColumn title="Regions" items={[["Botswana services", "/botswana/"], ["Zimbabwe remote services", "/zimbabwe/remote-it-services/"], ["Software development", "/services/software-development/"]]} />
+        <FooterColumn title="Client Information" items={[["Service Policy & Pricing", "/service-policy/"], ["Repair Services", "/services/repair/"], ["Mobile Phone Repair", "/services/mobile-phone-repair/"]]} />
 
         <div>
           <h3 className="font-black text-white">Contact</h3>
@@ -46,7 +47,7 @@ export default function Footer() {
             <a href={`mailto:${profile.email}`} className="flex items-center gap-3 transition hover:text-cyan-200">
               <FaEnvelope aria-hidden="true" className="shrink-0 text-cyan-300" /> {profile.email}
             </a>
-            <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 transition hover:text-cyan-200">
+            <a href={`tel:${profile.phone.replace(/\\s/g, "")}`} className="flex items-center gap-3 transition hover:text-cyan-200">
               <FaPhoneAlt aria-hidden="true" className="shrink-0 text-cyan-300" /> {profile.phone}
             </a>
             <p className="flex items-center gap-3">
