@@ -115,3 +115,80 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cypher-cyan); o
   }
   .card:hover, .hero-cta:hover { transform: none; }
 }
+
+
+/* Infinite technology-stack marquee */
+.cypher-tech-marquee-wrap {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.25rem 1.6rem;
+  border-top: 1px solid rgba(103,232,249,.14);
+  border-bottom: 1px solid rgba(103,232,249,.14);
+  background: linear-gradient(90deg, rgba(8,145,178,.035), rgba(8,145,178,.09), rgba(8,145,178,.035));
+}
+.cypher-tech-marquee-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  margin-bottom: 1.15rem;
+  color: rgba(165,243,252,.7);
+  font: 700 .62rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .24em;
+}
+.cypher-tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cypher-tech-marquee 42s linear infinite;
+  will-change: transform;
+}
+.cypher-tech-marquee-wrap:hover .cypher-tech-marquee-track {
+  animation-play-state: paused;
+}
+.cypher-tech-marquee-copy {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(1.6rem, 3vw, 3.2rem);
+  padding-right: clamp(1.6rem, 3vw, 3.2rem);
+}
+.cypher-tech-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  white-space: nowrap;
+  color: rgba(226,232,240,.78);
+  font-size: .84rem;
+  font-weight: 650;
+  letter-spacing: .015em;
+  transition: color .25s ease, transform .25s ease;
+}
+.cypher-tech-marquee-item:hover {
+  color: #a5f3fc;
+  transform: translateY(-2px);
+}
+.cypher-tech-marquee-icon {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border: 1px solid rgba(103,232,249,.15);
+  border-radius: 3px;
+  background: rgba(103,232,249,.07);
+  color: rgba(165,243,252,.9);
+  font-size: 1.15rem;
+}
+@keyframes cypher-tech-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 640px) {
+  .cypher-tech-marquee-track { animation-duration: 32s; }
+  .cypher-tech-marquee-item { font-size: .76rem; }
+  .cypher-tech-marquee-icon { width: 1.9rem; height: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cypher-tech-marquee-track { animation: none; }
+  .cypher-tech-marquee-wrap { overflow-x: auto; }
+  .cypher-tech-marquee-copy:nth-child(2) { display: none; }
+}
