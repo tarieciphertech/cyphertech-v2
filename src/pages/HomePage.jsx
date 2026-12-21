@@ -20,21 +20,21 @@ import Footer from "../components/Footer";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#05020a] text-white overflow-hidden">
+    <main className="min-h-screen overflow-hidden bg-[#05020a] text-white">
       <Navbar />
       <Hero />
-      <RepairCTA />
       <CapabilitiesStrip />
+      <About />
       <ServicesShowcase />
       <Solutions />
-      <WhyChooseUs />
       <Projects />
-      <InsideCypher />
+      <Technologies />
+      <WhyChooseUs />
       <Process />
-      <About />
+      <RepairCTA />
+      <InsideCypher />
       <Team />
       <ServicePromises />
-      <Technologies />
       <Blog />
       <Careers />
       <BrandHero />
