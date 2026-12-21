@@ -8,7 +8,13 @@ import { useEffect } from "react";
 export default function MotionOrchestrator() {
   useEffect(() => {
     const root = document.querySelector("main");
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      !root ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return;
+    }
 
     const sections = Array.from(root.querySelectorAll("section:not(.hero-stage)"));
     sections.forEach((section, sectionIndex) => {
@@ -27,13 +33,15 @@ export default function MotionOrchestrator() {
       });
     });
 
+    // Large sections (especially the full project case-study list) may never
+    // reach a 12% intersection ratio. Reveal as soon as any part enters view.
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add("cypher-is-visible");
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px" });
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
