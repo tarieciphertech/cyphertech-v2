@@ -12,6 +12,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        servicePolicy: resolve(__dirname, 'service-policy/index.html'),
         repair: resolve(__dirname, 'services/repair/index.html'),
         computerRepair: resolve(__dirname, 'services/computer-repair/index.html'),
         mobilePhoneRepair: resolve(__dirname, 'services/mobile-phone-repair/index.html'),
