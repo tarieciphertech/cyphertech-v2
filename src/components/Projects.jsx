@@ -95,6 +95,7 @@ export default function Projects() {
               key={project[0]}
               project={project}
               alternate={i % 2 === 1}
+              index={i}
               expanded={expanded}
               setExpanded={setExpanded}
             />
@@ -126,7 +127,7 @@ export default function Projects() {
  * ProjectCase — a single case-study row: screenshot slideshow + project details.
  * Image and text sides alternate to keep the portfolio from looking repetitive.
  */
-function ProjectCase({ project, alternate, expanded, setExpanded }) {
+function ProjectCase({ project, alternate, index, expanded, setExpanded }) {
   const [
     title,
     desc,
@@ -146,10 +147,15 @@ function ProjectCase({ project, alternate, expanded, setExpanded }) {
   return (
     <motion.article
       layout
-      className={`card p-5 sm:p-6 lg:flex lg:items-start lg:gap-8 ${
+      className={`cypher-project-card card p-5 sm:p-6 lg:flex lg:items-start lg:gap-8 ${
         alternate ? "lg:flex-row-reverse" : ""
       }`}
+      style={{ "--project-index": index }}
     >
+      <div className="cypher-project-card-topline">
+        <span>CY / PROJECT {String(index + 1).padStart(2, "0")}</span>
+        <span>{category} — {status}</span>
+      </div>
       {/* Image / slideshow side — real product screenshots where they exist,
           otherwise an intentional typographic design panel (never a skeleton) */}
       <div className="lg:shrink-0 lg:w-1/2">
