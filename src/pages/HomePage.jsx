@@ -1,5 +1,6 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import MotionOrchestrator from "../components/MotionOrchestrator";
 import CapabilitiesStrip from "../components/CapabilitiesStrip";
 import RepairCTA from "../components/RepairCTA";
 import About from "../components/About";
@@ -21,6 +22,7 @@ import Footer from "../components/Footer";
 export default function HomePage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#05020a] text-white">
+      <MotionOrchestrator />
       <Navbar />
       <Hero />
       <CapabilitiesStrip />
