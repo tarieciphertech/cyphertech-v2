@@ -1,0 +1,46 @@
+/* Cypher Technologies — premium redesign layer */
+:root {
+  color-scheme: dark;
+  --cypher-ink: #05070b;
+  --cypher-panel: #0a1119;
+  --cypher-cyan: #67e8f9;
+  --cypher-line: rgba(148, 190, 205, .16);
+}
+html { scroll-padding-top: 88px; }
+body {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(8, 145, 178, .10), transparent 34rem),
+    var(--cypher-ink);
+}
+.btn { border-radius: 2px !important; letter-spacing: .015em; }
+.btn-primary { background: var(--cypher-cyan); box-shadow: 0 8px 32px rgba(34,211,238,.14); }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 12px 38px rgba(34,211,238,.24); }
+.btn-secondary, .btn-outline { border-radius: 2px !important; }
+.card {
+  border-radius: 3px;
+  border-color: var(--cypher-line);
+  background: linear-gradient(145deg, rgba(14, 25, 35, .82), rgba(7, 12, 19, .9));
+}
+.card:hover {
+  border-color: rgba(103, 232, 249, .38);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 50px rgba(0,0,0,.22);
+}
+.chip {
+  border-radius: 2px;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  font-size: .68rem;
+}
+.section-shell { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
+.nav-link { letter-spacing: .015em; }
+.hero-stage { isolation: isolate; }
+.hero-stage h1 { text-wrap: balance; }
+::selection { background: rgba(103,232,249,.28); color: white; }
+@media (max-width: 768px) {
+  .section-shell { padding-block: 4rem; }
+  .hero-stage { min-height: 88svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover { transform: none; }
+}
