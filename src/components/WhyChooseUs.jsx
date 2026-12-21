@@ -11,27 +11,40 @@ const promiseIcons = {
 
 export default function WhyChooseUs() {
   return (
-    <section className="section-shell bg-white/[0.025]">
+    <section className="section-shell cypher-why-section">
       <div className="mx-auto max-w-7xl px-5">
-        <SectionTitle
-          label="Why Cypher Technologies"
-          title="A partner you can trust with the work that matters."
-          copy="These are the standards behind every engagement — not marketing talk."
-        />
+        <div className="cypher-why-intro">
+          <SectionTitle
+            label="WHY CYPHER TECHNOLOGIES"
+            title="The difference is in how we work."
+            copy="Good technology is only part of the answer. The way we plan, build, secure and support it matters just as much."
+          />
+          <p className="cypher-why-aside">BUILT ON STANDARDS.<br />MEASURED BY RESULTS.</p>
+        </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {servicePromises.map(([title, copy]) => {
+        <div className="cypher-why-stack">
+          {servicePromises.map(([title, copy], index) => {
             const Icon = promiseIcons[title] || FaCheckCircle;
             return (
-              <div key={title} className="card flex gap-5 p-6">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-cyan-300/10 text-xl text-cyan-200">
-                  <Icon />
-                </span>
-                <div>
-                  <h3 className="text-xl font-black text-white">{title}</h3>
-                  <p className="mt-2 leading-7 text-gray-400">{copy}</p>
+              <article
+                key={title}
+                className="cypher-why-card"
+                style={{ "--why-index": index }}
+              >
+                <div className="cypher-why-card-topline">
+                  <span>CY / 0{index + 1}</span>
+                  <span>WHY CHOOSE CYPHER</span>
                 </div>
-              </div>
+                <div className="cypher-why-card-content">
+                  <div className="cypher-why-number">0{index + 1}</div>
+                  <div className="cypher-why-copy">
+                    <span className="cypher-why-icon"><Icon /></span>
+                    <h3>{title}</h3>
+                    <p>{copy}</p>
+                  </div>
+                  <span className="cypher-why-arrow" aria-hidden="true">↗</span>
+                </div>
+              </article>
             );
           })}
         </div>
