@@ -325,7 +325,7 @@ export const projects = [
     "Judith's Hair Room",
     "A mobile-first salon website and digital booking experience designed to help clients discover services and request appointments while giving the salon owner a simpler way to manage enquiries.",
     ["React", "Vite", "TypeScript", "Tailwind CSS"],
-    "https://judiths-hair-room.cyphertech.co.zw/",
+    "https://tarieciphertech.github.io/Judith-s-Hair-Room/",
     "https://github.com/tarieciphertech/Judith-s-Hair-Room",
     "Completed",
     "Web",
