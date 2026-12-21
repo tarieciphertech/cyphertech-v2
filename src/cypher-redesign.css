@@ -316,3 +316,58 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cypher-cyan); o
 @media (prefers-reduced-motion: reduce) {
   .cypher-why-card { position: relative; top: auto; margin-bottom: 1rem; }
 }
+
+
+/* Nexora-inspired stacked portfolio: each real project becomes a scroll-led case study. */
+#projects {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 12% 28%, rgba(8,145,178,.09), transparent 32rem),
+    linear-gradient(180deg, rgba(4,10,17,.1), rgba(7,15,24,.72));
+}
+.cypher-project-card {
+  position: sticky;
+  top: calc(102px + var(--project-index, 0) * 13px);
+  display: block;
+  margin-bottom: 13vh;
+  padding: clamp(1rem, 2.3vw, 1.8rem);
+  overflow: hidden;
+  border: 1px solid rgba(103,232,249,.2);
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 88% 15%, rgba(8,145,178,.13), transparent 40%),
+    linear-gradient(125deg, rgba(13,27,39,.99), rgba(5,10,17,.99));
+  box-shadow: 0 25px 80px rgba(0,0,0,.42);
+}
+.cypher-project-card:nth-child(even) {
+  background:
+    radial-gradient(ellipse at 12% 85%, rgba(8,145,178,.12), transparent 42%),
+    linear-gradient(125deg, rgba(8,19,29,.99), rgba(5,10,17,.99));
+}
+.cypher-project-card-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid rgba(148,190,205,.16);
+  color: rgba(165,243,252,.62);
+  font: 700 .6rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.cypher-project-card > div:not(.cypher-project-card-topline) { min-width: 0; }
+.cypher-project-card h3 { letter-spacing: -.04em; }
+.cypher-project-card .chip, .cypher-project-card .btn { border-radius: 2px; }
+@media (max-width: 700px) {
+  .cypher-project-card {
+    top: calc(78px + var(--project-index, 0) * 9px);
+    margin-bottom: 9vh;
+    padding: 1rem;
+  }
+  .cypher-project-card-topline { font-size: .52rem; letter-spacing: .1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cypher-project-card { position: relative; top: auto; margin-bottom: 1rem; }
+}
