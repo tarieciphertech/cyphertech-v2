@@ -4,16 +4,34 @@ import { asset } from "../utils/paths";
 import SectionTitle from "./SectionTitle";
 
 const iconLookup = Object.fromEntries(techStack.map(([name, Icon]) => [name, Icon]));
+const marqueeTech = techStack.filter(([name]) => name);
+
+function TechMarqueeTrack({ label }) {
+  return (
+    <div className="cypher-tech-marquee-track" aria-hidden="true">
+      {[0, 1].map((copy) => (
+        <div className="cypher-tech-marquee-copy" key={copy}>
+          {marqueeTech.map(([name, Icon]) => (
+            <span className="cypher-tech-marquee-item" key={name}>
+              <span className="cypher-tech-marquee-icon">{Icon ? <Icon /> : null}</span>
+              <span>{name}</span>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /**
  * Technologies — a visual ecosystem of the tools Cypher builds with.
- * Icons are official brand marks (react-icons), grouped by layer. No "we use
- * everything" bloat — only tools referenced by the projects live here.
+ * A continuous marquee adds motion while the grouped cards retain the
+ * readable, categorised overview below it.
  */
 export default function Technologies() {
   return (
     <section id="technology" className="section-shell">
-      <div className="relative px-5 py-16 sm:py-20">
+      <div className="relative overflow-hidden px-5 py-16 sm:py-20">
         <img
           src={asset("images/services/network.svg")}
           alt=""
@@ -30,6 +48,15 @@ export default function Technologies() {
             copy="We use reliable tools and technologies to build products and infrastructure that stand up to real use."
             centered
           />
+
+          <div className="cypher-tech-marquee-wrap mt-10" aria-label="Technology stack">
+            <div className="cypher-tech-marquee-heading">
+              <span className="h-px w-8 bg-cyan-300/70" />
+              <span>OUR TECHNOLOGY ECOSYSTEM</span>
+              <span className="h-px w-8 bg-cyan-300/70" />
+            </div>
+            <TechMarqueeTrack />
+          </div>
 
           <div className="mx-auto mt-12 grid gap-6 md:grid-cols-2 xl:max-w-4xl xl:grid-cols-3">
             {techGroups.map(([group, names]) => (
