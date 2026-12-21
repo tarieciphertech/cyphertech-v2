@@ -6,7 +6,7 @@ import SectionTitle from "./SectionTitle";
 const iconLookup = Object.fromEntries(techStack.map(([name, Icon]) => [name, Icon]));
 const marqueeTech = techStack.filter(([name]) => name);
 
-function TechMarqueeTrack({ label }) {
+function TechMarqueeTrack() {
   return (
     <div className="cypher-tech-marquee-track" aria-hidden="true">
       {[0, 1].map((copy) => (
