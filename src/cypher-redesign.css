@@ -192,3 +192,127 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cypher-cyan); o
   .cypher-tech-marquee-wrap { overflow-x: auto; }
   .cypher-tech-marquee-copy:nth-child(2) { display: none; }
 }
+
+
+/* Nexora-inspired "Why choose us" stacked editorial cards. */
+.cypher-why-section {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 90% 18%, rgba(8,145,178,.11), transparent 34rem),
+    linear-gradient(180deg, rgba(4,10,17,.2), rgba(7,15,24,.88));
+}
+.cypher-why-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+.cypher-why-aside {
+  flex: 0 0 auto;
+  padding-bottom: .6rem;
+  color: rgba(103,232,249,.68);
+  font: 700 .62rem/1.8 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .2em;
+  text-align: right;
+}
+.cypher-why-stack {
+  position: relative;
+  padding-bottom: 8vh;
+}
+.cypher-why-card {
+  position: sticky;
+  top: calc(108px + var(--why-index, 0) * 17px);
+  min-height: 285px;
+  margin-bottom: 17vh;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  overflow: hidden;
+  border: 1px solid rgba(103,232,249,.2);
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 88% 25%, rgba(8,145,178,.14), transparent 42%),
+    linear-gradient(125deg, rgba(13,27,39,.98), rgba(5,10,17,.98));
+  box-shadow: 0 24px 75px rgba(0,0,0,.38);
+  transform: translateY(calc(var(--why-index, 0) * 0px));
+}
+.cypher-why-card:nth-child(2) { background-color: #0a1722; }
+.cypher-why-card:nth-child(3) { background-color: #0b1923; }
+.cypher-why-card:nth-child(4) { background-color: #0b1720; }
+.cypher-why-card-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(148,190,205,.16);
+  color: rgba(165,243,252,.58);
+  font: 700 .6rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .19em;
+}
+.cypher-why-card-content {
+  display: grid;
+  grid-template-columns: minmax(5rem, .7fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  min-height: 205px;
+}
+.cypher-why-number {
+  color: rgba(103,232,249,.13);
+  font-size: clamp(4.5rem, 12vw, 9rem);
+  font-weight: 900;
+  line-height: .85;
+  letter-spacing: -.09em;
+}
+.cypher-why-copy { max-width: 660px; }
+.cypher-why-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  place-items: center;
+  border: 1px solid rgba(103,232,249,.28);
+  color: #a5f3fc;
+  background: rgba(103,232,249,.08);
+  font-size: 1.05rem;
+}
+.cypher-why-copy h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: clamp(1.55rem, 3vw, 2.5rem);
+  font-weight: 850;
+  letter-spacing: -.045em;
+}
+.cypher-why-copy p {
+  max-width: 590px;
+  margin-top: .85rem;
+  color: rgba(203,213,225,.72);
+  font-size: clamp(.92rem, 1.2vw, 1.05rem);
+  line-height: 1.8;
+}
+.cypher-why-arrow {
+  align-self: end;
+  padding-bottom: .5rem;
+  color: rgba(103,232,249,.7);
+  font-size: 2rem;
+}
+@media (max-width: 700px) {
+  .cypher-why-intro { display: block; }
+  .cypher-why-aside { margin-top: 1.5rem; text-align: left; }
+  .cypher-why-card {
+    top: calc(84px + var(--why-index, 0) * 12px);
+    min-height: 260px;
+    margin-bottom: 12vh;
+    padding: 1.1rem;
+  }
+  .cypher-why-card-content {
+    grid-template-columns: 3.5rem minmax(0,1fr);
+    gap: 1rem;
+    min-height: 205px;
+  }
+  .cypher-why-number { font-size: 3.5rem; }
+  .cypher-why-copy h3 { font-size: 1.45rem; }
+  .cypher-why-arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cypher-why-card { position: relative; top: auto; margin-bottom: 1rem; }
+}
