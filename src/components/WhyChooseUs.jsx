@@ -1,12 +1,12 @@
-import { FaBookOpen, FaCheckCircle, FaComments, FaShieldAlt } from "react-icons/fa";
+import { LuBookOpenCheck, LuCheckCircle2, LuMessageCircle, LuShieldCheck } from "react-icons/lu";
 import { servicePromises } from "../data/site";
 import SectionTitle from "./SectionTitle";
 
 const promiseIcons = {
-  "Clear communication": FaComments,
-  "Security by design": FaShieldAlt,
-  "Systems your team can run": FaBookOpen,
-  "Honest scoping": FaCheckCircle,
+  "Clear communication": LuMessageCircle,
+  "Security by design": LuShieldCheck,
+  "Systems your team can run": LuBookOpenCheck,
+  "Honest scoping": LuCheckCircle2,
 };
 
 export default function WhyChooseUs() {
@@ -24,7 +24,7 @@ export default function WhyChooseUs() {
 
         <div className="cypher-why-stack">
           {servicePromises.map(([title, copy], index) => {
-            const Icon = promiseIcons[title] || FaCheckCircle;
+            const Icon = promiseIcons[title] || LuCheckCircle2;
             return (
               <article
                 key={title}
