@@ -1,5 +1,5 @@
 import {
-  SiAmazon, SiDocker, SiFastapi, SiGithub, SiLinux, SiMongodb, SiMysql,
+  SiDocker, SiFastapi, SiGithub, SiLinux, SiMongodb, SiMysql,
   SiNodedotjs, SiPostgresql, SiPython, SiReact,
 } from "react-icons/si";
 import {
@@ -523,7 +523,7 @@ export const techStack = [
   ["FastAPI", SiFastapi],
   ["Node.js", SiNodedotjs],
   ["Linux", SiLinux],
-  ["AWS", SiAmazon],
+  ["AWS", LuCloud],
   ["Docker", SiDocker],
   ["GitHub", SiGithub],
   ["PostgreSQL", SiPostgresql],
