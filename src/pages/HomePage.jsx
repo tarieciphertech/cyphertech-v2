@@ -21,7 +21,7 @@ import Footer from "../components/Footer";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#05020a] text-white">
+    <main className="min-h-screen bg-[#05020a] text-white">
       <MotionOrchestrator />
       <Navbar />
       <Hero />
