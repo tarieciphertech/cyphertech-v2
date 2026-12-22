@@ -66,7 +66,7 @@ export const capabilities = [
   ["Web Development", LuCode2],
   ["Cybersecurity", LuShieldCheck],
   ["Cloud & Infrastructure", LuCloud],
-  ["IT Support", LuTools],
+  ["IT Support", LuWrench],
 ];
 
 // "How we work" process used by the Process section.
@@ -185,7 +185,7 @@ export const services = [
   [
     "Computer Repairs",
     "Diagnostics, software repair, upgrades, setup, and maintenance support.",
-    LuTools,
+    LuWrench,
     "Support",
     "A computer is slow, broken, or needs upgrading.",
     ["Diagnostics", "Software repair", "Upgrades", "Setup"],
@@ -212,7 +212,7 @@ export const services = [
   [
     "Technical Support",
     "Responsive remote and on-site support for everyday technical issues.",
-    LuTools,
+    LuWrench,
     "Support",
     "Everyday technical issues are interrupting your work.",
     ["Remote support", "On-site support", "Maintenance", "Troubleshooting"],
@@ -251,7 +251,7 @@ export const solutions = [
     "Need technical support",
     "Responsive help for everyday issues, repairs, and maintenance.",
     ["Remote support", "On-site support", "Repairs", "Maintenance"],
-    LuTools,
+    LuWrench,
   ],
   [
     "Need reliable connectivity",
@@ -630,7 +630,7 @@ export const servicesShowcase = [
     desc: "Diagnostics, computer and phone repairs, upgrades, setup, and responsive remote and on-site support.",
     image: "images/services/it-support.webp",
     alt: "IT Support & Repairs — technician working on a computer, representing hands-on diagnostics and repairs.",
-    Icon: LuTools,
+    Icon: LuWrench,
     cta: "Get support",
     ctaHref: "#contact",
   },
