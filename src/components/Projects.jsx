@@ -159,7 +159,9 @@ function ProjectCase({ project, alternate, index, expanded, setExpanded }) {
       {/* Image / slideshow side — real product screenshots where they exist,
           otherwise an intentional typographic design panel (never a skeleton) */}
       <div className="lg:shrink-0 lg:w-1/2">
-        {hasSlides ? (
+        {liveUrl ? (
+          <LiveProjectPreview title={title} liveUrl={liveUrl} stack={stack} status={status} category={category} />
+        ) : hasSlides ? (
           <ProjectSlideshow slides={slides} />
         ) : (
           <DesignPanel title={title} stack={stack} status={status} category={category} />
@@ -330,6 +332,43 @@ function DesignPanel({ title, stack, status, category }) {
             with {stack.join(" · ")}.
           </p>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * LiveProjectPreview — displays a real browser capture of the public project.
+ * Captures are refreshed by the scheduled project-preview workflow.
+ */
+function LiveProjectPreview({ title, liveUrl, stack, status, category }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const previewSrc = `/images/live-projects/${slug}.png`;
+
+  return (
+    <div className="relative overflow-hidden rounded-xl border border-cyan-300/20 bg-[#071022]">
+      {!imageFailed ? (
+        <a href={liveUrl} target="_blank" rel="noreferrer" aria-label={`Open live ${title} project`} className="block">
+          <img
+            src={previewSrc}
+            alt={`${title} live website preview`}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            className="block aspect-[16/10] w-full object-cover object-top"
+          />
+        </a>
+      ) : (
+        <DesignPanel title={title} stack={stack} status={status} category={category} />
+      )}
+      <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-black/40 px-4 py-3">
+        <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-200">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+          Live project preview
+        </span>
+        <a href={liveUrl} target="_blank" rel="noreferrer" className="text-xs font-bold text-white hover:text-cyan-200">
+          Open live site ↗
+        </a>
       </div>
     </div>
   );
