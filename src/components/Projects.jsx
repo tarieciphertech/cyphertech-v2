@@ -89,7 +89,7 @@ export default function Projects() {
           })}
         </div>
 
-        <div className="grid gap-6 lg:gap-8">
+        <div className="cypher-project-stack">
           {visible.map((project, i) => (
             <ProjectCase
               key={project[0]}
