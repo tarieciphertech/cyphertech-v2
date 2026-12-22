@@ -1,10 +1,10 @@
 import {
-  SiAmazonaws, SiDocker, SiFastapi, SiGithub, SiLinux, SiMongodb, SiMysql,
+  SiAmazon, SiDocker, SiFastapi, SiGithub, SiLinux, SiMongodb, SiMysql,
   SiNodedotjs, SiPostgresql, SiPython, SiReact,
 } from "react-icons/si";
 import {
   LuBrainCircuit, LuBriefcaseBusiness, LuBuilding2, LuChurch, LuCloud,
-  LuCode2, LuDatabase, LuGraduationCap, LuHospital, LuLaptopMinimal,
+  LuCode, LuDatabase, LuGraduationCap, LuHospital, LuLaptopMinimal,
   LuNetwork, LuShieldCheck, LuShoppingBag, LuSmartphone, LuWrench, LuTruck,
   LuUsers,
 } from "react-icons/lu";
@@ -63,7 +63,7 @@ export const stats = [
 // just the disciplines Cypher Technologies actually delivers.
 export const capabilities = [
   ["Software Development", LuLaptopMinimal],
-  ["Web Development", LuCode2],
+  ["Web Development", LuCode],
   ["Cybersecurity", LuShieldCheck],
   ["Cloud & Infrastructure", LuCloud],
   ["IT Support", LuWrench],
@@ -104,7 +104,7 @@ export const services = [
   [
     "Website Development",
     "High-performance company sites, portals, landing pages, and web apps that win trust.",
-    LuCode2,
+    LuCode,
     "Build",
     "You need a credible online presence that turns visitors into enquiries.",
     ["Company sites", "Portals", "Landing pages", "Web apps"],
@@ -227,7 +227,7 @@ export const solutions = [
     "Need a professional website",
     "A credible online presence that turns visitors into enquiries.",
     ["Company websites", "Portals", "Landing pages", "SEO"],
-    LuCode2,
+    LuCode,
   ],
   [
     "Need custom business software",
@@ -523,7 +523,7 @@ export const techStack = [
   ["FastAPI", SiFastapi],
   ["Node.js", SiNodedotjs],
   ["Linux", SiLinux],
-  ["AWS", SiAmazonaws],
+  ["AWS", SiAmazon],
   ["Docker", SiDocker],
   ["GitHub", SiGithub],
   ["PostgreSQL", SiPostgresql],
@@ -581,7 +581,7 @@ export const servicesShowcase = [
     desc: "High-performance company sites, client portals, landing pages, and web apps that turn visitors into enquiries.",
     image: "images/services/web-development.webp",
     alt: "Web Development — laptop showing application code, representing the websites and web apps Cypher builds.",
-    Icon: LuCode2,
+    Icon: LuCode,
     cta: "See our work",
     ctaHref: "#projects",
   },
