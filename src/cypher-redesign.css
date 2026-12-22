@@ -197,7 +197,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cypher-cyan); o
 /* Nexora-inspired "Why choose us" stacked editorial cards. */
 .cypher-why-section {
   position: relative;
-  overflow: clip;
+  overflow: visible;
   background:
     radial-gradient(ellipse at 90% 18%, rgba(8,145,178,.11), transparent 34rem),
     linear-gradient(180deg, rgba(4,10,17,.2), rgba(7,15,24,.88));
@@ -321,7 +321,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cypher-cyan); o
 /* Nexora-inspired stacked portfolio: each real project becomes a scroll-led case study. */
 #projects {
   position: relative;
-  overflow: clip;
+  overflow: visible;
   background:
     radial-gradient(ellipse at 12% 28%, rgba(8,145,178,.09), transparent 32rem),
     linear-gradient(180deg, rgba(4,10,17,.1), rgba(7,15,24,.72));
@@ -456,5 +456,32 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cypher-cyan); o
   .cypher-why-card,
   .cypher-project-card {
     position: sticky;
+  }
+}
+
+
+/* Sticky card stacks need one shared block containing all cards.
+   Grid rows and scroll-reveal transforms can constrain or disrupt sticky positioning. */
+.cypher-project-stack {
+  position: relative;
+  display: block;
+  overflow: visible;
+  isolation: isolate;
+}
+.cypher-project-stack > .cypher-project-card {
+  align-self: start;
+  transform: none;
+}
+.cypher-project-card.card:hover {
+  transform: none;
+}
+.cypher-why-stack,
+.cypher-project-stack {
+  overflow: visible;
+}
+@media (max-width: 700px) {
+  .cypher-project-card {
+    top: calc(76px + var(--project-index, 0) * 10px);
+    margin-bottom: 10vh;
   }
 }
