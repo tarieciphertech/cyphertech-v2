@@ -1,34 +1,12 @@
 import {
-  SiAws,
-  LuBrainCircuit,
-  LuBriefcaseBusiness,
-  LuBuilding2,
-  LuChurch,
-  LuCloud,
-  LuCode2,
-  LuDatabase,
-  SiDocker,
-  SiGithub,
-  LuGraduationCap,
-  LuHospital,
-  LuLaptopMinimal,
-  SiLinux,
-  LuSmartphone,
-  LuNetwork,
-  SiPython,
-  SiReact,
-  LuShieldCheck,
-  LuShoppingBag,
-  LuWrench,
-  LuTruck,
-  LuUsers,
-} from "react-icons/fa";
-import { SiAws, SiDocker, SiFastapi, SiGithub, SiLinux, SiMongodb, SiMysql, SiNodedotjs, SiPostgresql, SiPython, SiReact } from "react-icons/si";
+  SiAmazonaws, SiDocker, SiFastapi, SiGithub, SiLinux, SiMongodb, SiMysql,
+  SiNodedotjs, SiPostgresql, SiPython, SiReact,
+} from "react-icons/si";
 import {
-  LuBrainCircuit, LuBriefcaseBusiness, LuBuilding2, LuCheckCircle2, LuChurch,
-  LuCloud, LuCode2, LuDatabase, LuFactory, LuGraduationCap, LuHospital,
-  LuLaptop, LuLaptopMinimal, LuMessageCircle, LuMonitorCog, LuNetwork,
-  LuShieldCheck, LuShoppingBag, LuSmartphone, LuTruck, LuUsers, LuWrench,
+  LuBrainCircuit, LuBriefcaseBusiness, LuBuilding2, LuChurch, LuCloud,
+  LuCode2, LuDatabase, LuGraduationCap, LuHospital, LuLaptopMinimal,
+  LuNetwork, LuShieldCheck, LuShoppingBag, LuSmartphone, LuTools, LuTruck,
+  LuUsers,
 } from "react-icons/lu";
 
 // ---------------------------------------------------------------------------
@@ -88,7 +66,7 @@ export const capabilities = [
   ["Web Development", LuCode2],
   ["Cybersecurity", LuShieldCheck],
   ["Cloud & Infrastructure", LuCloud],
-  ["IT Support", LuWrench],
+  ["IT Support", LuTools],
 ];
 
 // "How we work" process used by the Process section.
@@ -207,7 +185,7 @@ export const services = [
   [
     "Computer Repairs",
     "Diagnostics, software repair, upgrades, setup, and maintenance support.",
-    LuWrench,
+    LuTools,
     "Support",
     "A computer is slow, broken, or needs upgrading.",
     ["Diagnostics", "Software repair", "Upgrades", "Setup"],
@@ -234,7 +212,7 @@ export const services = [
   [
     "Technical Support",
     "Responsive remote and on-site support for everyday technical issues.",
-    LuWrench,
+    LuTools,
     "Support",
     "Everyday technical issues are interrupting your work.",
     ["Remote support", "On-site support", "Maintenance", "Troubleshooting"],
@@ -273,7 +251,7 @@ export const solutions = [
     "Need technical support",
     "Responsive help for everyday issues, repairs, and maintenance.",
     ["Remote support", "On-site support", "Repairs", "Maintenance"],
-    LuWrench,
+    LuTools,
   ],
   [
     "Need reliable connectivity",
@@ -545,7 +523,7 @@ export const techStack = [
   ["FastAPI", SiFastapi],
   ["Node.js", SiNodedotjs],
   ["Linux", SiLinux],
-  ["AWS", SiAws],
+  ["AWS", SiAmazonaws],
   ["Docker", SiDocker],
   ["GitHub", SiGithub],
   ["PostgreSQL", SiPostgresql],
@@ -652,7 +630,7 @@ export const servicesShowcase = [
     desc: "Diagnostics, computer and phone repairs, upgrades, setup, and responsive remote and on-site support.",
     image: "images/services/it-support.webp",
     alt: "IT Support & Repairs — technician working on a computer, representing hands-on diagnostics and repairs.",
-    Icon: LuWrench,
+    Icon: LuTools,
     cta: "Get support",
     ctaHref: "#contact",
   },
