@@ -1,6 +1,12 @@
 name: Refresh live project previews
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "src/components/Projects.jsx"
+      - "scripts/capture-project-previews.sh"
+      - ".github/workflows/project-previews.yml"
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
