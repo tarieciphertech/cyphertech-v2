@@ -21,7 +21,7 @@ export default function Solutions() {
           {solutions.map(([problem, overview, whatWeProvide, Icon]) => (
             <motion.article key={problem} whileHover={{ y: -7 }} className="card flex flex-col p-6">
               <div className="mb-5 flex items-center justify-between gap-4">
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-purple-400/10 text-xl text-purple-200">
+                <span className="cypher-icon-frame cypher-icon-frame-lg">
                   <Icon />
                 </span>
                 <a
