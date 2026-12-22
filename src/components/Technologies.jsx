@@ -74,7 +74,7 @@ export default function Technologies() {
                     const Icon = iconLookup[name];
                     return (
                       <div key={name} className="flex flex-col items-center gap-2">
-                        <span className="grid h-12 w-12 place-items-center rounded-xl bg-cyan-300/10 text-2xl text-cyan-200 ring-1 ring-white/5">
+                        <span className="cypher-icon-frame cypher-icon-frame-lg">
                           {Icon ? <Icon /> : null}
                         </span>
                         <span className="text-center text-xs font-medium text-gray-300">{name}</span>
