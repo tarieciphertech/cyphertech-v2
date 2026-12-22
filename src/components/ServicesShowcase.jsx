@@ -42,7 +42,7 @@ export default function ServicesShowcase() {
                     loading="lazy"
                     decoding="async"
                   />
-                  <span className="absolute top-3 left-3 grid h-8 w-8 place-items-center rounded-lg bg-[#060b14]/70 text-cyan-200 ring-1 ring-cyan-300/20">
+                  <span className="cypher-icon-frame cypher-icon-frame-overlay">
                     <svc.Icon className="text-base" aria-hidden="true" />
                   </span>
                 </div>
