@@ -5,7 +5,7 @@ import {
 import {
   LuBrainCircuit, LuBriefcaseBusiness, LuBuilding2, LuChurch, LuCloud,
   LuCode2, LuDatabase, LuGraduationCap, LuHospital, LuLaptopMinimal,
-  LuNetwork, LuShieldCheck, LuShoppingBag, LuSmartphone, LuTools, LuTruck,
+  LuNetwork, LuShieldCheck, LuShoppingBag, LuSmartphone, LuWrench, LuTruck,
   LuUsers,
 } from "react-icons/lu";
 
