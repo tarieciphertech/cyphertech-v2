@@ -16,7 +16,7 @@ export default function MotionOrchestrator() {
       return;
     }
 
-    const sections = Array.from(root.querySelectorAll("section:not(.hero-stage)"));
+    const sections = Array.from(root.querySelectorAll("section:not(.hero-stage):not(.cypher-why-section):not(#projects)"));
     sections.forEach((section, sectionIndex) => {
       section.classList.add("cypher-scroll-reveal");
       section.classList.add(sectionIndex % 2 === 0 ? "cypher-slide-up" : "cypher-slide-up-soft");
