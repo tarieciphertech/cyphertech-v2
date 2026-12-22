@@ -1,4 +1,4 @@
-import { LuBookOpenCheck, LuCheckCircle2, LuMessageCircle, LuShieldCheck } from "react-icons/lu";
+import { LuBookOpenCheck, LuCheck, LuMessageCircle, LuShieldCheck } from "react-icons/lu";
 import { servicePromises } from "../data/site";
 import SectionTitle from "./SectionTitle";
 
@@ -6,7 +6,7 @@ const promiseIcons = {
   "Clear communication": LuMessageCircle,
   "Security by design": LuShieldCheck,
   "Systems your team can run": LuBookOpenCheck,
-  "Honest scoping": LuCheckCircle2,
+  "Honest scoping": LuCheck,
 };
 
 export default function WhyChooseUs() {
@@ -24,7 +24,7 @@ export default function WhyChooseUs() {
 
         <div className="cypher-why-stack">
           {servicePromises.map(([title, copy], index) => {
-            const Icon = promiseIcons[title] || LuCheckCircle2;
+            const Icon = promiseIcons[title] || LuCheck;
             return (
               <article
                 key={title}
